@@ -29,9 +29,5 @@ jobs:
       - name: Changed files under data/
         run: |
           git diff --name-only HEAD~1 HEAD -- data/ || true
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install yamllint
       - name: Validate data
         run: yamllint -c .rules/.yamllint data/
