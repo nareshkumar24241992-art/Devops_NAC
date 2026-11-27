@@ -1,5 +1,0 @@
----
-sdwan:
-  feature_profiles:
-    - name: NaC-Demo-Profile
-      description: Automated via Jenkins Network as Code
