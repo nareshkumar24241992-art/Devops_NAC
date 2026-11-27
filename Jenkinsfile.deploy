@@ -1,0 +1,62 @@
+// Pipeline job: set "Script Path" to Jenkinsfile.deploy (e.g. Devops_NAC-Deploy)
+// Runs plan again on this agent, then apply after approval (same commit/branch).
+pipeline {
+    agent any
+
+    parameters {
+        string(
+            name: 'GIT_BRANCH',
+            defaultValue: 'main',
+            description: 'Branch to deploy (multibranch jobs can ignore and use SCM branch)'
+        )
+    }
+
+    environment {
+        TF_VAR_vmanage_username = 'admin'
+        TF_VAR_vmanage_password = credentials('vmanage-pass')
+        TF_IN_AUTOMATION = 'true'
+    }
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Terraform Init') {
+            steps {
+                sh 'terraform init -input=false'
+            }
+        }
+
+        stage('Plan') {
+            steps {
+                sh 'terraform plan -input=false -out=tfplan | tee plan.txt'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                timeout(time: 30, unit: 'MINUTES') {
+                    input message: 'Apply this Terraform plan to vManage?', ok: 'Deploy'
+                }
+                sh 'terraform apply -input=false tfplan'
+            }
+        }
+    }
+
+    post {
+        failure {
+            echo 'Deploy pipeline failed.'
+        }
+        success {
+            echo 'Deploy completed successfully.'
+        }
+    }
+}
