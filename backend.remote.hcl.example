@@ -1,0 +1,12 @@
+# Free Terraform remote state (HCP Terraform Free tier — no GCP/AWS bill for this repo).
+# 1. https://app.terraform.io → sign up → create Organization + Workspace "devops-nac" (CLI-driven / API).
+# 2. User Settings → Tokens → create token.
+# 3. export TF_API_TOKEN=<token>
+# 4. cp backend.remote.hcl.example backend.remote.hcl  # set organization
+# 5. terraform init -backend-config=backend.remote.hcl
+
+hostname     = "app.terraform.io"
+organization = "YOUR_HCP_ORG_NAME"
+workspaces {
+  name = "devops-nac"
+}

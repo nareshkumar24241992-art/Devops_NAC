@@ -1,4 +1,9 @@
 ﻿terraform {
+  # Lab: shared state on the self-hosted runner ($0, no HCP org). HCP remote backend: docs/TERRAFORM_STATE_FREE.md
+  backend "local" {
+    path = "/opt/devops-nac/terraform.tfstate"
+  }
+
   required_providers {
     sdwan = {
       source  = "CiscoDevNet/sdwan"

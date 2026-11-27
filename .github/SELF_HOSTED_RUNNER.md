@@ -44,14 +44,23 @@ curl -k -m 5 https://10.10.20.90/
 
 Workflows do **not** install Python or yamllint; use the host binaries.
 
-## 3. Workflows
+## 3. Workflow
 
-All workflows use `runs-on: self-hosted` — default labels from `config.sh` are enough.
+**04-deploy** uses `runs-on: self-hosted` — default labels from `config.sh` are enough.
 
-## 4. Secret
+## 4. Terraform state on the runner
+
+```bash
+sudo mkdir -p /opt/devops-nac
+sudo chown -R "$(whoami)" /opt/devops-nac
+```
+
+Workflow **04-deploy** keeps `terraform.tfstate` there (free lab fallback when HCP org cannot be created).
+
+## 5. Secret
 
 **Settings → Secrets → Actions** → `VMANAGE_PASSWORD`
 
-## 5. Verify
+## 6. Verify
 
-Push to `main` → **Actions** → **06-scm-poll-data** or **02-validate** should show **devops-nac-agent** (or your runner name), not `GitHub-hosted`.
+**Actions** → **04-deploy** → **Run workflow** — the job should use **devops-nac-agent** (or your runner name), not `GitHub-hosted`.

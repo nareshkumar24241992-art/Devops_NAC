@@ -1,0 +1,143 @@
+# Reference only — run manually to print accepted values for 04-deploy.yml (no checkout/terraform/apply).
+# Real deploy: .github/workflows/04-deploy.yml
+name: 04-deploy-syntax
+
+on:
+  workflow_dispatch:
+    inputs:
+      runs_on:
+        description: "runs-on — runner must have ALL listed labels"
+        type: choice
+        required: true
+        default: custom-deploy
+        options:
+          - self-hosted
+          - custom-deploy
+      environment_name:
+        description: "environment — deploy job only (GitHub → Settings → Environments)"
+        type: choice
+        required: true
+        default: vmanage
+        options:
+          - vmanage
+      secret_name:
+        description: "Secrets → Actions (plan + deploy jobs)"
+        type: choice
+        required: true
+        default: VMANAGE_PASSWORD
+        options:
+          - VMANAGE_PASSWORD
+      tf_var_username:
+        description: "TF_VAR_vmanage_username (must match vManage user)"
+        type: choice
+        required: true
+        default: admin
+        options:
+          - admin
+      terraform_version:
+        description: "hashicorp/setup-terraform → terraform_version"
+        type: choice
+        required: true
+        default: "1.9.0"
+        options:
+          - "1.9.0"
+      concurrency_group:
+        description: "concurrency.group (one deploy at a time per group)"
+        type: choice
+        required: true
+        default: deploy-main
+        options:
+          - deploy-main
+      cancel_in_progress:
+        description: "concurrency.cancel-in-progress"
+        type: choice
+        required: true
+        default: "false"
+        options:
+          - "false"
+          - "true"
+      pipeline_stages:
+        description: "Job chain (needs:)"
+        type: choice
+        required: true
+        default: "checkout → validate → plan → deploy"
+        options:
+          - "checkout → validate → plan → deploy"
+
+jobs:
+  show-accepted-values:
+    runs-on: self-hosted # any idle self-hosted runner; 04-deploy uses custom-deploy when that label exists
+    steps:
+      - name: "04-deploy.yml — accepted values"
+        run: |
+          set -euo pipefail
+          cat <<'EOF'
+          ┌─────────────────────────────────────────────────────────────────┐
+          │ 04-deploy.yml — syntax reference (this workflow does not deploy) │
+          └─────────────────────────────────────────────────────────────────┘
+
+          TRIGGER (on)
+            • workflow_dispatch only — no push / pull_request
+
+          CONCURRENCY
+            • group: deploy-main          (accepted: deploy-main)
+            • cancel-in-progress: false   (accepted: false | true)
+
+          JOBS & NEEDS
+            1. checkout   (no needs)
+            2. validate   needs: checkout
+            3. plan       needs: validate
+            4. deploy     needs: plan
+
+          runs-on (every job — label on self-hosted runner)
+            • self-hosted                 — any repo self-hosted runner
+            • [self-hosted, Linux, X64]   — typical Linux runner (e.g. NARESH-KUMAR)
+            • custom-deploy                 — custom label (pin one runner if you have several)
+
+          ENVIRONMENT (deploy job only)
+            • vmanage                       — optional required reviewers in GitHub UI
+
+          SECRETS (Settings → Secrets and variables → Actions)
+            • VMANAGE_PASSWORD            → env TF_VAR_vmanage_password
+
+          ENV (plan + deploy jobs)
+            • TF_IN_AUTOMATION: "true"
+            • TF_VAR_vmanage_username: admin
+            • TF_VAR_vmanage_password: ${{ secrets.VMANAGE_PASSWORD }}
+
+          STEPS — checkout
+            • actions/checkout@v4
+
+          STEPS — validate
+            • yamllint -c .rules/.yamllint data/
+
+          STEPS — plan
+            • hashicorp/setup-terraform@v3  terraform_version: 1.9.0
+            • terraform init -input=false
+            • terraform validate
+            • terraform plan -input=false -out=tfplan
+            • actions/upload-artifact@v4
+                name: deploy-plan-<run_id>
+                path: tfplan, plan.txt
+
+          STEPS — deploy
+            • actions/download-artifact@v4  name: deploy-plan-<run_id>
+            • terraform init -input=false
+            • terraform apply -input=false -auto-approve tfplan
+
+          ACTIONS VERSIONS (accepted pins)
+            • actions/checkout@v4
+            • actions/upload-artifact@v4
+            • actions/download-artifact@v4
+            • hashicorp/setup-terraform@v3
+          EOF
+          echo ""
+          echo "=== Your workflow_dispatch choices (this run) ==="
+          echo "  runs_on:            ${{ inputs.runs_on }}"
+          echo "  environment_name:   ${{ inputs.environment_name }}"
+          echo "  secret_name:        ${{ inputs.secret_name }}"
+          echo "  tf_var_username:    ${{ inputs.tf_var_username }}"
+          echo "  terraform_version:  ${{ inputs.terraform_version }}"
+          echo "  concurrency_group:  ${{ inputs.concurrency_group }}"
+          echo "  cancel_in_progress: ${{ inputs.cancel_in_progress }}"
+          echo "  pipeline_stages:    ${{ inputs.pipeline_stages }}"
