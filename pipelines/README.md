@@ -1,15 +1,14 @@
-# Pipelines (optional Jenkins)
+# Pipelines (Jenkins lessons)
 
-**Primary CI for this repo is [GitHub Actions](../.github/workflows/ci.yml)** — use that with GitHub.
+One folder per lesson. Details: **[LESSONS.md](LESSONS.md)**.
 
-Use Jenkins only if you already have a server and want a side-by-side demo.
+| Lesson | Script Path |
+|--------|-------------|
+| 1 Checkout | `pipelines/checkout/Jenkinsfile` |
+| 2 Validate | `pipelines/validate/Jenkinsfile` |
+| 3 Plan | `pipelines/plan/Jenkinsfile` |
+| 4 Deploy | `pipelines/deploy/Jenkinsfile` |
 
-## Checkout job (SCM poll)
+**Job setup:** Pipeline from SCM → GitHub repo → Script Path (table above) → first **Build Now** → SCM poll every minute.
 
-1. **New Item** → **Pipeline** → `Devops_NAC-CI`
-2. **Pipeline script from SCM** → **Git** → your **GitHub** repo
-3. **Credentials** → PAT with `repo` scope (private repos)
-4. **Script Path:** `pipelines/checkout/Jenkinsfile`
-5. **Do not enable** GitHub hook trigger — the Jenkinsfile uses **`pollSCM('* * * * *')`** (every minute).
-
-After the first manual **Build Now**, Jenkins loads the trigger from the Jenkinsfile. New commits on the configured branch show up within about a minute (no webhook, works with `localhost:8080`).
+GitHub Actions (optional): [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).

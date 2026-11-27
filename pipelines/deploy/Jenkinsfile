@@ -1,0 +1,64 @@
+// Lesson 4 — Full path: validate, plan, manual approval, apply.
+// Script Path: pipelines/deploy/Jenkinsfile
+pipeline {
+    agent any
+
+    environment {
+        TF_VAR_vmanage_username = 'admin'
+        TF_VAR_vmanage_password = credentials('vmanage-pass')
+        TF_IN_AUTOMATION = 'true'
+    }
+
+    options {
+        disableConcurrentBuilds()
+    }
+
+    triggers {
+        pollSCM('* * * * *')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Validate') {
+            steps {
+                sh 'yamllint -c .rules/.yamllint data/'
+            }
+        }
+
+        stage('Terraform Init & Validate') {
+            steps {
+                sh 'terraform init -input=false'
+                sh 'terraform validate'
+            }
+        }
+
+        stage('Plan') {
+            steps {
+                sh 'terraform plan -input=false -out=tfplan | tee plan.txt'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                timeout(time: 30, unit: 'MINUTES') {
+                    input message: 'Apply this plan to vManage?', ok: 'Deploy'
+                }
+                sh 'terraform apply -input=false tfplan'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Lesson 4: deploy complete.'
+        }
+        failure {
+            echo 'Lesson 4: pipeline failed.'
+        }
+    }
+}

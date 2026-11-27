@@ -1,0 +1,11 @@
+﻿---
+extends: default
+
+yaml-files:
+  - '*.yaml'
+  - '*.nac.yaml'
+
+rules:
+  line-length:
+    max: 120
+  document-start: enable

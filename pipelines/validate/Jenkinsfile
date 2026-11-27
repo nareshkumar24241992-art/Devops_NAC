@@ -1,0 +1,29 @@
+// Lesson 2 — Checkout + validate NaC YAML (no Terraform yet).
+// Script Path: pipelines/validate/Jenkinsfile
+pipeline {
+    agent any
+
+    triggers {
+        pollSCM('* * * * *')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Validate') {
+            steps {
+                sh 'yamllint -c .rules/.yamllint data/'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Lesson 2: YAML validation passed.'
+        }
+    }
+}
