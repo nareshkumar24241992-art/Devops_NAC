@@ -1,6 +1,5 @@
-// Default pipeline for Multibranch / SCM — same as Jenkinsfile.ci.
-// Use Jenkinsfile.deploy for a separate CD job with manual approval.
-
+// Default entrypoint — same behavior as pipelines/medium/Jenkinsfile.
+// Other demos: pipelines/simple/Jenkinsfile | pipelines/multi/Jenkinsfile.ci + .deploy
 pipeline {
     agent any
 
@@ -54,14 +53,23 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy') {
+            steps {
+                timeout(time: 30, unit: 'MINUTES') {
+                    input message: 'Apply this Terraform plan to vManage?', ok: 'Deploy'
+                }
+                sh 'terraform apply -input=false tfplan'
+            }
+        }
     }
 
     post {
         failure {
-            echo 'CI failed — fix lint/validate/plan before deploy.'
+            echo 'Pipeline failed.'
         }
         success {
-            echo 'CI passed — run Devops_NAC-Deploy (Jenkinsfile.deploy) to apply.'
+            echo 'Plan reviewed and deploy completed.'
         }
     }
 }

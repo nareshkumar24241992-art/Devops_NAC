@@ -1,15 +1,7 @@
-// Pipeline job: set "Script Path" to Jenkinsfile.deploy (e.g. Devops_NAC-Deploy)
-// Runs plan again on this agent, then apply after approval (same commit/branch).
+// Demo 3b — Multi: separate deploy job after CI (re-plan, approve, apply).
+// Jenkins job: Devops_NAC-Deploy → Script Path: pipelines/multi/Jenkinsfile.deploy
 pipeline {
     agent any
-
-    parameters {
-        string(
-            name: 'GIT_BRANCH',
-            defaultValue: 'main',
-            description: 'Branch to deploy (multibranch jobs can ignore and use SCM branch)'
-        )
-    }
 
     environment {
         TF_VAR_vmanage_username = 'admin'

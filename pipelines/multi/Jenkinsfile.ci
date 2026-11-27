@@ -1,4 +1,5 @@
-// Pipeline job: set "Script Path" to Jenkinsfile.ci (e.g. Devops_NAC-CI)
+// Demo 3a — Multi: CI only (lint, validate, plan). Pair with Jenkinsfile.deploy.
+// Jenkins job: Devops_NAC-CI → Script Path: pipelines/multi/Jenkinsfile.ci
 pipeline {
     agent any
 
@@ -55,11 +56,11 @@ pipeline {
     }
 
     post {
-        failure {
-            echo 'CI failed — fix lint/validate/plan before deploy.'
-        }
         success {
-            echo 'CI passed — plan artifact ready for review or deploy job.'
+            echo 'CI passed — run Devops_NAC-Deploy (pipelines/multi/Jenkinsfile.deploy).'
+        }
+        failure {
+            echo 'CI failed.'
         }
     }
 }

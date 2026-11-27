@@ -1,0 +1,37 @@
+// Demo 1 — Simple: single pipeline, linear stages, plan then apply (no approval).
+// Jenkins: Pipeline from SCM → Script Path: pipelines/simple/Jenkinsfile
+pipeline {
+    agent any
+
+    environment {
+        TF_VAR_vmanage_username = 'admin'
+        TF_VAR_vmanage_password = credentials('vmanage-pass')
+    }
+
+    stages {
+        stage('1. Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('2. Lint YAML') {
+            steps {
+                sh 'yamllint data/sdwan.nac.yaml'
+            }
+        }
+
+        stage('3. Terraform Plan') {
+            steps {
+                sh 'terraform init -input=false'
+                sh 'terraform plan -input=false -out=tfplan'
+            }
+        }
+
+        stage('4. Deploy') {
+            steps {
+                sh 'terraform apply -input=false -auto-approve tfplan'
+            }
+        }
+    }
+}
