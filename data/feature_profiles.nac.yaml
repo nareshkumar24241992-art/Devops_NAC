@@ -1,7 +1,7 @@
 ---
 # System feature profiles — source of truth for main.tf (sdwan_system_feature_profile).
-# Jenkins scm-poll runs yamllint on data/ when this file changes.
+# Jenkins scm-poll runs yamllint on data/ when this file changes..
 sdwan:
   feature_profiles:
-    - name: NaC-Jenkins-Profile-02
+    - name: NaC-Jenkins-Profile-03
       description: Created via Jenkins multistage pipeline
