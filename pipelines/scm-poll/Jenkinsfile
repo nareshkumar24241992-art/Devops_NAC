@@ -13,9 +13,9 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
+        stage('Commit') {
             steps {
-                checkout scm
+                // SCM checkout already ran (Declarative: Checkout SCM)
                 sh 'git log -1 --oneline'
             }
         }

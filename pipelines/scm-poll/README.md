@@ -6,6 +6,8 @@
 
 If the commit did **not** change `data/`, the **Skip validate** stage runs.
 
+Stages: **Commit** (log only; no second `checkout scm`) → **Validate data** or **Skip validate**.
+
 **Script Path:** `pipelines/scm-poll/Jenkinsfile`
 
 **Agent:** `pip install yamllint`
