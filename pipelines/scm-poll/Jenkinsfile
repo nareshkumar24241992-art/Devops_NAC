@@ -1,0 +1,52 @@
+// SCM poll: validate data/ with yamllint when those files change in the commit.
+// Script Path: pipelines/scm-poll/Jenkinsfile
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+    }
+
+    triggers {
+        pollSCM('* * * * *')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                sh 'git log -1 --oneline'
+            }
+        }
+
+        stage('Validate data') {
+            when {
+                changeset pattern: 'data/**', comparator: 'GLOB'
+            }
+            steps {
+                echo 'data/ changed in this build — running yamllint'
+                sh 'git diff --name-only HEAD~1 HEAD -- data/ || git show --pretty="" --name-only HEAD -- data/'
+                sh 'yamllint -c .rules/.yamllint data/'
+            }
+        }
+
+        stage('Skip validate') {
+            when {
+                not { changeset pattern: 'data/**', comparator: 'GLOB' }
+            }
+            steps {
+                echo 'No changes under data/ in this commit — yamllint skipped'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'SCM poll job finished.'
+        }
+        failure {
+            echo 'yamllint failed — fix data/*.yaml'
+        }
+    }
+}

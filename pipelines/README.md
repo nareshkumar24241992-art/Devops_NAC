@@ -9,5 +9,8 @@ Teach **one folder per lesson**, then finish with **multistage**. Details: **[LE
 | 3 Plan | `pipelines/plan/Jenkinsfile` |
 | 4 Deploy | `pipelines/deploy/Jenkinsfile` |
 | **5 Multistage (all-in-one)** | `pipelines/multistage/Jenkinsfile` |
+| **SCM poll on commit** | `pipelines/scm-poll/Jenkinsfile` |
 
 **Job setup:** Pipeline from SCM → GitHub → Script Path → **Build Now** once → SCM poll every minute.
+
+For **commit poll + validate `data/` only** (no deploy), use **`pipelines/scm-poll/Jenkinsfile`** — see [scm-poll/README.md](scm-poll/README.md).
