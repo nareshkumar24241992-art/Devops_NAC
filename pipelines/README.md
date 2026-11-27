@@ -1,6 +1,6 @@
 # Pipelines (Jenkins lessons)
 
-One folder per lesson. Details: **[LESSONS.md](LESSONS.md)**.
+Teach **one folder per lesson**, then finish with **multistage**. Details: **[LESSONS.md](LESSONS.md)**.
 
 | Lesson | Script Path |
 |--------|-------------|
@@ -8,7 +8,6 @@ One folder per lesson. Details: **[LESSONS.md](LESSONS.md)**.
 | 2 Validate | `pipelines/validate/Jenkinsfile` |
 | 3 Plan | `pipelines/plan/Jenkinsfile` |
 | 4 Deploy | `pipelines/deploy/Jenkinsfile` |
+| **5 Multistage (all-in-one)** | `pipelines/multistage/Jenkinsfile` |
 
-**Job setup:** Pipeline from SCM → GitHub repo → Script Path (table above) → first **Build Now** → SCM poll every minute.
-
-GitHub Actions (optional): [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
+**Job setup:** Pipeline from SCM → GitHub → Script Path → **Build Now** once → SCM poll every minute.
