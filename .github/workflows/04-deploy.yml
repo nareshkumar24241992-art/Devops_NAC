@@ -1,0 +1,36 @@
+# Jenkins equivalent: pipelines/deploy/Jenkinsfile (manual gate via environment or dispatch)
+name: 04-deploy
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, Linux, sdwan-nac]
+    environment: vmanage
+    env:
+      TF_IN_AUTOMATION: "true"
+      TF_VAR_vmanage_username: admin
+      TF_VAR_vmanage_password: ${{ secrets.VMANAGE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yamllint
+      - run: yamllint -c .rules/.yamllint data/
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.0"
+      - run: terraform init -input=false
+      - run: terraform validate
+      - name: Plan
+        run: |
+          set -euo pipefail
+          terraform plan -input=false -out=tfplan | tee plan.txt
+      - name: Apply
+        run: terraform apply -input=false -auto-approve tfplan

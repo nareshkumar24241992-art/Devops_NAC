@@ -1,0 +1,37 @@
+# Jenkins equivalent: pipelines/scm-poll/Jenkinsfile — yamllint only when data/ changes
+name: 06-scm-poll-data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - ".rules/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/**"
+      - ".rules/**"
+
+concurrency:
+  group: scm-poll-data-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-data:
+    runs-on: [self-hosted, Linux, sdwan-nac]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Commit
+        run: git log -1 --oneline
+      - name: Changed files under data/
+        run: |
+          git diff --name-only HEAD~1 HEAD -- data/ || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yamllint
+      - name: Validate data
+        run: yamllint -c .rules/.yamllint data/

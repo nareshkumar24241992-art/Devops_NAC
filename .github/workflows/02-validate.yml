@@ -1,0 +1,22 @@
+# Jenkins equivalent: pipelines/validate/Jenkinsfile
+name: 02-validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: [self-hosted, Linux, sdwan-nac]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install yamllint
+        run: pip install yamllint
+      - name: Lint data/
+        run: yamllint -c .rules/.yamllint data/

@@ -14,3 +14,5 @@ Teach **one folder per lesson**, then finish with **multistage**. Details: **[LE
 **Job setup:** Pipeline from SCM → GitHub → Script Path → **Build Now** once → SCM poll every minute.
 
 For **commit poll + validate `data/` only** (no deploy), use **`pipelines/scm-poll/Jenkinsfile`** — see [scm-poll/README.md](scm-poll/README.md).
+
+**GitHub Actions (same set):** [`.github/workflows/README.md`](../.github/workflows/README.md).
