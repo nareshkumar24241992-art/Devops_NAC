@@ -1,5 +1,5 @@
 ---
 sdwan:
   feature_profiles:
-    - name: NaC-Demo-Profile
-      description: Jenkins lesson pipeline
+    - name: NaC-Jenkins-Profile-02
+      description: Created via Jenkins multistage pipeline
