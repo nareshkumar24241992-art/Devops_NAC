@@ -29,7 +29,7 @@ For **04-deploy** and **05-multistage** deploy:
 
 ## Self-hosted runner (required for vManage)
 
-Workflows use `runs-on: [self-hosted, Linux, sdwan-nac]`. Install the agent on your lab host — **[SELF_HOSTED_RUNNER.md](../SELF_HOSTED_RUNNER.md)**.
+Workflows use `runs-on: self-hosted` (any self-hosted runner on this repo). Install the agent — **[SELF_HOSTED_RUNNER.md](../SELF_HOSTED_RUNNER.md)**.
 
 ## Notes
 

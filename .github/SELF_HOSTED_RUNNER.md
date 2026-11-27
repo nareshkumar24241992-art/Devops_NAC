@@ -18,7 +18,6 @@ tar xzf ./actions-runner-linux-x64-2.321.0.tar.gz
 
 ./config.sh --url https://github.com/nareshkumar24241992-art/Devops_NAC \
   --token YOUR_ONE_TIME_TOKEN \
-  --labels sdwan-nac \
   --name devops-nac-agent
 
 sudo ./svc.sh install
@@ -45,13 +44,7 @@ curl -k -m 5 https://10.10.20.90/
 
 ## 3. Workflows
 
-All workflows use:
-
-```yaml
-runs-on: [self-hosted, Linux, sdwan-nac]
-```
-
-Register with label **`sdwan-nac`** as above, or change `runs-on` in `.github/workflows/*.yml` to `self-hosted` only if you skip custom labels.
+All workflows use `runs-on: self-hosted` — default labels from `config.sh` are enough.
 
 ## 4. Secret
 

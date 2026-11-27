@@ -10,7 +10,7 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: [self-hosted, Linux, sdwan-nac]
+    runs-on: self-hosted
     environment: vmanage
     env:
       TF_IN_AUTOMATION: "true"
