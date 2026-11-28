@@ -12,7 +12,7 @@ That is often a **HashiCorp platform bug/quota** (empty org list but cannot crea
 |---------|--------|
 | Path | `/opt/devops-nac/terraform.tfstate` |
 | Cost | **$0** |
-| Works with plan + deploy jobs | **Yes** — **same runner** (`custom-deploy`) must run both jobs |
+| Works with plan + deploy jobs | **Yes** — **same runner** (`[self-hosted, Linux, custom_deploy]`) must run both jobs |
 | Risk | Wipe `/opt/devops-nac` → state lost (each deploy run uploads a **backup artifact**) |
 
 **One-time on the Linux runner (if `sudo` prompts):**

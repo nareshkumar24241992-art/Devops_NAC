@@ -14,7 +14,7 @@ env:
 
 jobs:
   checkout:
-    runs-on: custom-deploy
+    runs-on: [self-hosted, Linux, custom_deploy]
     steps:
       - uses: actions/checkout@v4
       - name: "1. Checkout"
@@ -22,7 +22,7 @@ jobs:
 
   validate:
     needs: checkout
-    runs-on: custom-deploy
+    runs-on: [self-hosted, Linux, custom_deploy]
     steps:
       - uses: actions/checkout@v4
       - name: "2. Validate (yamllint)"
@@ -30,7 +30,7 @@ jobs:
 
   plan:
     needs: validate
-    runs-on: custom-deploy
+    runs-on: [self-hosted, Linux, custom_deploy]
     env:
       TF_IN_AUTOMATION: "true"
       TF_VAR_vmanage_username: admin
@@ -63,7 +63,7 @@ jobs:
 
   deploy:
     needs: plan
-    runs-on: custom-deploy
+    runs-on: [self-hosted, Linux, custom_deploy]
     environment: vmanage
     env:
       TF_IN_AUTOMATION: "true"

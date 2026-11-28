@@ -9,10 +9,10 @@ on:
         description: "runs-on — runner must have ALL listed labels"
         type: choice
         required: true
-        default: custom-deploy
+        default: custom_deploy
         options:
           - self-hosted
-          - custom-deploy
+          - custom_deploy
       environment_name:
         description: "environment — deploy job only (GitHub → Settings → Environments)"
         type: choice
@@ -66,7 +66,7 @@ on:
 
 jobs:
   show-accepted-values:
-    runs-on: self-hosted # any idle self-hosted runner; 04-deploy uses custom-deploy when that label exists
+    runs-on: self-hosted # any idle self-hosted runner; 04-deploy uses custom_deploy on NARESH-KUMAR
     steps:
       - name: "04-deploy.yml — accepted values"
         run: |
@@ -92,7 +92,7 @@ jobs:
           runs-on (every job — label on self-hosted runner)
             • self-hosted                 — any repo self-hosted runner
             • [self-hosted, Linux, X64]   — typical Linux runner (e.g. NARESH-KUMAR)
-            • custom-deploy                 — custom label (pin one runner if you have several)
+            • custom_deploy                 — custom label (pin one runner; labels are case/exact match)
 
           ENVIRONMENT (deploy job only)
             • vmanage                       — optional required reviewers in GitHub UI

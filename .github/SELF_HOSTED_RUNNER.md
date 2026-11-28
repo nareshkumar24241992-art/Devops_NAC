@@ -46,7 +46,7 @@ Workflows do **not** install Python or yamllint; use the host binaries.
 
 ## 3. Workflow
 
-**04-deploy** uses `runs-on: self-hosted` — default labels from `config.sh` are enough.
+**04-deploy** uses `runs-on: [self-hosted, Linux, custom_deploy]` — labels must match **exactly** (underscore, not hyphen). Runner **NARESH-KUMAR**.
 
 ## 4. Terraform state on the runner
 
